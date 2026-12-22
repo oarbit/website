@@ -11,7 +11,7 @@ import { ASSET_GROUPS } from '@/platform/constants';
 import styles from './AssetsSection.module.css';
 
 // utilities
-import readAssetGroup from '@/platform/utilities/readAssetGroup';
+import readAsset from '@/platform/utilities/readAsset';
 
 const AssetsSection: FC = () => (
   <Section
@@ -21,29 +21,25 @@ const AssetsSection: FC = () => (
     size="title"
     title="Assets"
   >
-    {ASSET_GROUPS.map(({ description, directory, ground, name }) => {
-      const assets = readAssetGroup(directory);
+    {ASSET_GROUPS.map(({ description, files, ground, name }) => (
+      <Panel key={name} note={`${description} · ${files.length} files`} title={name}>
+        <ul className={styles.grid}>
+          {files.map((file) => (
+            <li key={file}>
+              <div className={`${styles.stage} ${ground === 'dark' ? styles.dark : styles.light}`}>
+                <img alt={file} className={styles.image} loading="lazy" src={readAsset(file)} />
+              </div>
 
-      return (
-        <Panel key={directory} note={`${description} · public/${directory}/ · ${assets.length} files`} title={name}>
-          <ul className={styles.grid}>
-            {assets.map(({ name: file, url }) => (
-              <li key={file}>
-                <div className={`${styles.stage} ${ground === 'dark' ? styles.dark : styles.light}`}>
-                  <img alt={file} className={styles.image} loading="lazy" src={url} />
-                </div>
-
-                <p className={styles.name}>
-                  <a className={styles.link} href={url} rel="noreferrer" target="_blank">
-                    {file}
-                  </a>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-      );
-    })}
+              <p className={styles.name}>
+                <a className={styles.link} href={readAsset(file)} rel="noreferrer" target="_blank">
+                  {file}
+                </a>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Panel>
+    ))}
   </Section>
 );
 

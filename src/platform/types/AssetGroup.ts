@@ -1,8 +1,6 @@
 interface AssetGroup {
   description: string;
-  /** The directory under public/, which is also the first part of the address. */
-  directory: string;
-  /** The file names in that directory, in the order the brand page shows them. */
+  /** The file names in public/images/, in the order the brand page shows them. */
   files: string[];
   ground: 'dark' | 'light';
   name: string;

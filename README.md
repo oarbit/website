@@ -57,11 +57,7 @@ A static single page application: a handful of separate pages for the product, t
 │       ├── typescript.md
 │       └── ...
 ├── public/                   <-- served as it is; everything the pages reference
-│   ├── blueprint/            <-- the company mark
-│   ├── logos/                <-- Oarbit logo, for light backgrounds
-│   ├── logos-on-dark/        <-- Oarbit logo, reversed and mono white
-│   ├── roro/                 <-- Roro logo, for light backgrounds
-│   ├── roro-on-dark/         <-- Roro logo, reversed and mono white
+│   ├── images/               <-- every image, flat, named for what it is
 │   └── favicon.svg           <-- the blueprint, reversing with the colour scheme
 ├── src/                      <-- page-layered: a directory per page, plus platform
 │   ├── brand/                <-- /brand, the brand kit, linked from the footer only
@@ -117,7 +113,7 @@ Each page is a directory under `src/` holding its own `Page.tsx`, and anything m
 
 The brand kit is a page of this site rather than a separate document, and there is no checked-in `tokens.css`: the tokens live in `src/platform/constants`, every page is drawn with them, and the brand page offers the same values to copy as a `tokens.css` and a `tokens.json`.
 
-The artwork lives in `public/`, so the pages reference it by address and a reader can take any file straight from the site. Nothing globs `public/`, so a new SVG has to be listed in `AssetGroups.ts` as well as dropped in the directory.
+The artwork lives flat in `public/images/`, so the pages reference it by address and a reader can take any file straight from the site. The name carries what a directory would have: `<name>[-<modifier>].svg` for vectors, and `<name>[-<modifier>]@<width>x<height>.{jpg,png}` for anything raster. Nothing globs `public/`, so a new image has to be listed in `AssetGroups.ts` as well as dropped in the directory.
 
 State is a [Zustand](https://zustand.docs.pmnd.rs) store, composed from one slice per concern in `src/platform/slices` and held in context rather than in a module, so a test can have one of its own. `SiteLayout` is the component that reads it; everything below takes props.
 
@@ -180,8 +176,9 @@ $ pnpm dev
 
 ```shell
 export VITE_BASE_URL=/
-export VITE_DESCRIPTION="Oarbit the on-board assistant."
-export VITE_TITLE=Oarbit
+export VITE_DESCRIPTION="The on-board assistant that knows your vessel."
+export VITE_LOG_LEVEL=info
+export VITE_TITLE="Oarbit Systems"
 ```
 
 > [!NOTE]

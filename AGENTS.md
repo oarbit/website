@@ -24,7 +24,7 @@ The full tree, with a note on what each directory holds, is in the [project stru
 - `src/<page>/` — one directory per page, each holding its own `Page.tsx`, `Page.module.css` and `index.ts`. The directory is named for the page, not the URL: `src/oarbit/` serves `/products/oarbit`.
 - `src/platform/constants/` — the brand tokens. **The source of truth for every value on the site.**
 - `src/platform/slices/` — the Zustand store, one slice per concern.
-- `public/` — the brand artwork, served as it is, which is why the pages reference it by address rather than importing it. **Adding an SVG means adding it to `AssetGroups.ts` too**: nothing globs `public/`, and that list is what the brand page shows.
+- `public/images/` — every image, flat and served as it is, which is why the pages reference it by address rather than importing it. The name does the work a directory would: `<name>[-<modifier>].svg` for vectors, `<name>[-<modifier>]@<width>x<height>.{jpg,png}` for raster. **Adding one means adding it to `AssetGroups.ts` too**: nothing globs `public/`, and that list is what the brand page shows.
 - `assets/` — only what this repository's own README needs. Nothing the site renders belongs here.
 
 ## Standards

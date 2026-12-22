@@ -27,7 +27,7 @@ const Hero: FC<Props> = ({ children, eyebrow, illustration = false, lead, size =
       </div>
 
       {illustration && (
-        <img alt="" className={styles.illustration} src={readAsset('blueprint', 'oarbit-blueprint-white-line.svg')} />
+        <img alt="" className={styles.illustration} src={readAsset('oarbit-blueprint-white-line.svg')} />
       )}
     </div>
   </header>
