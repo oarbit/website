@@ -2,7 +2,7 @@ import { type FC } from 'react';
 import { Link } from 'react-router';
 
 // components
-import Logo from '@/platform/components/Logo';
+import CompanyMark from '@/platform/components/CompanyMark';
 
 // constants
 import { COMPANY, FOOTER_COLUMNS, ROUTE_PATHS } from '@/platform/constants';
@@ -16,11 +16,9 @@ const Footer: FC = () => (
     <div className={styles.inner}>
       <div className={styles.columns}>
         <div className={styles.about}>
-          <Link aria-label="Oarbit, home" className={styles.brand} to={ROUTE_PATHS.home}>
-            <Logo height={40} onNavy />
+          <Link aria-label="Oarbit Systems, home" className={styles.brand} to={ROUTE_PATHS.home}>
+            <CompanyMark onNavy />
           </Link>
-
-          <p className={styles.strap}>{COMPANY.strapline}</p>
         </div>
 
         {FOOTER_COLUMNS.map(({ items, name }) => (

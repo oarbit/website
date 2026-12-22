@@ -5,13 +5,11 @@ import { LuChevronDown, LuMenu, LuX } from 'react-icons/lu';
 // components
 import MegaMenu from './components/MegaMenu';
 import ColorSchemeMenu from '@/platform/components/ColorSchemeMenu';
+import CompanyMark from '@/platform/components/CompanyMark';
 import Logo from '@/platform/components/Logo';
 
 // constants
 import { MENU_SECTIONS, NAV_ITEMS, ROUTE_PATHS } from '@/platform/constants';
-
-// enums
-import { BrandEnum } from '@/platform/enums';
 
 // styles
 import styles from './Header.module.css';
@@ -43,16 +41,7 @@ const Header: FC<Props> = ({
   >
     <div className={styles.bar}>
       <Link aria-label="Oarbit Systems, home" className={styles.brand} onClick={onCloseMenu} to={ROUTE_PATHS.home}>
-        <Logo brand={BrandEnum.Blueprint} height={40} />
-
-        {/*
-         * Set in DM Sans, the brand's own display face. The wordmark file is
-         * outlined so the Oarbit logo needs no font; here the font is loaded,
-         * and the company name is not the product wordmark.
-         */}
-        <span aria-hidden="true" className={styles.wordmark}>
-          Oarbit Systems
-        </span>
+        <CompanyMark />
       </Link>
 
       <nav aria-label="Main" className={styles.nav}>

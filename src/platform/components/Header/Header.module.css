@@ -18,25 +18,10 @@
 }
 
 .brand {
-  align-items: center;
-  color: var(--ink);
   display: inline-flex;
   flex: none;
-  gap: var(--space-4);
   margin-right: auto;
   text-decoration: none;
-}
-
-.wordmark {
-  font: 600 20px/24px var(--font-display);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-@media (max-width: 419px) {
-  .wordmark {
-    display: none;
-  }
 }
 
 .nav {

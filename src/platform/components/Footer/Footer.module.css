@@ -20,16 +20,13 @@
 }
 
 .about {
-  max-width: 280px;
+  align-items: flex-start;
+  display: flex;
 }
 
 .brand {
   display: inline-flex;
-}
-
-.strap {
-  color: #a9becf;
-  margin: var(--space-4) 0 0;
+  text-decoration: none;
 }
 
 .heading {

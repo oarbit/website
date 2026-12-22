@@ -2,5 +2,6 @@
 export const COMPANY = {
   email: 'hello@oarbit.systems',
   name: 'Oarbit Systems Ltd',
-  strapline: 'On-board knowledge and maintenance copilot for leisure vessels.',
+  /** The name as it is set beside the mark, without the legal suffix. */
+  shortName: 'Oarbit Systems',
 } as const;
