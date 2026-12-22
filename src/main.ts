@@ -2,12 +2,19 @@ import { createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 
 // components
-import App from '@/containers/App';
+import App from '@/platform/containers/App';
+
+// enums
+import { LogLevelEnum } from '@/platform/utilities/createLogger';
 
 // styles
 import '@/global.css';
 
+// utilities
+import createLogger from '@/platform/utilities/createLogger';
+
 export function onDOMContentLoaded(): void {
+  const logger = createLogger((import.meta.env.VITE_LOG_LEVEL as LogLevelEnum) ?? LogLevelEnum.Error);
   const rootElement = document.getElementById('root');
 
   if (!rootElement) {
@@ -16,7 +23,11 @@ export function onDOMContentLoaded(): void {
     return;
   }
 
-  createRoot(rootElement).render(createElement(App));
+  createRoot(rootElement).render(
+    createElement(App, {
+      logger,
+    })
+  );
 }
 
 window.addEventListener('DOMContentLoaded', onDOMContentLoaded);

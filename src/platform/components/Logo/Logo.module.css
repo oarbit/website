@@ -1,0 +1,15 @@
+/*
+ * The theme is on the root element before the first paint, so this swap costs
+ * nothing and never flashes the wrong version.
+ */
+.onDark {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .onLight {
+  display: none;
+}
+
+:global(html[data-theme='dark']) .onDark {
+  display: inline;
+}

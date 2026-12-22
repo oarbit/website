@@ -1,0 +1,45 @@
+.prose {
+  max-width: var(--text-max);
+}
+
+.prose p {
+  font: var(--text-body);
+  margin: 0 0 var(--space-4);
+}
+
+.prose ul {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-6);
+}
+
+.prose li {
+  font: var(--text-body);
+  margin-bottom: var(--space-2);
+}
+
+.table {
+  border-collapse: collapse;
+  font: var(--text-body);
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-2) var(--space-4) var(--space-2) 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font: var(--text-label);
+}
+
+.avoid li::marker {
+  color: var(--error);
+}
+
+.downloads {
+  display: grid;
+  gap: var(--space-6);
+}

@@ -1,0 +1,53 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 420px;
+}
+
+.label {
+  display: block;
+  font: var(--text-label);
+  margin-bottom: 6px;
+}
+
+.field {
+  background: var(--surface);
+  border: 1.5px solid var(--ink-muted);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font: var(--text-body);
+  min-height: var(--space-12);
+  padding: 0 14px;
+  width: 100%;
+}
+
+.invalid {
+  border-color: var(--error);
+  border-width: 2px;
+}
+
+.message {
+  align-items: center;
+  color: var(--error);
+  display: flex;
+  font: var(--text-caption);
+  gap: 6px;
+  margin: 6px 0 0;
+}
+
+.errorIcon {
+  flex: none;
+}
+
+.submit {
+  align-self: flex-start;
+}
+
+/* Empty until there is something to say, so the form does not jump when there is. */
+.confirmation:not(:empty) {
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  margin: 0;
+  padding: 14px var(--space-4);
+}

@@ -1,0 +1,66 @@
+.root {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 28px;
+}
+
+.icon {
+  align-items: center;
+  background: var(--surface-raised);
+  border-radius: var(--radius-full);
+  display: flex;
+  flex: none;
+  height: var(--space-12);
+  justify-content: center;
+  width: var(--space-12);
+}
+
+/* The logo keeps its own clear space rather than sitting in a tinted disc. */
+.logo {
+  display: flex;
+  min-height: var(--space-12);
+}
+
+.eyebrow {
+  color: var(--accent-text);
+  font: var(--text-label);
+}
+
+.title {
+  font: var(--text-web-h3);
+  margin: 0;
+}
+
+.text {
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.text > p {
+  margin: 0 0 var(--space-2);
+}
+
+.text > p:last-child {
+  margin-bottom: 0;
+}
+
+/* The link sits at the foot of the card however tall its neighbours are. */
+.link {
+  align-items: center;
+  display: inline-flex;
+  font: var(--text-label);
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,70 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.pair {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: flex;
+  /* At least two orange nodes of space between the two logos. */
+  gap: var(--space-12);
+  padding: var(--space-8);
+}
+
+.light {
+  background: #ffffff;
+}
+
+.dark {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.oarbit {
+  height: 48px;
+}
+
+/* Roro is never taller than three-quarters of Oarbit. */
+.roro {
+  height: 36px;
+}
+
+.row {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.tile {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: center;
+  min-height: 130px;
+  padding: var(--space-8);
+}
+
+.art {
+  height: 44px;
+  max-width: 100%;
+}
+
+.credit {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: 10px;
+  padding: var(--space-6);
+}
+
+.creditLabel {
+  color: var(--ink-muted);
+  font: var(--text-body);
+}

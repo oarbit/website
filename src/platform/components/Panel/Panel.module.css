@@ -1,0 +1,11 @@
+.title {
+  font: var(--text-heading);
+  margin: 0 0 var(--space-1);
+}
+
+.note {
+  color: var(--ink-muted);
+  font: var(--text-caption);
+  margin: 0 0 var(--space-6);
+  max-width: var(--text-max);
+}
