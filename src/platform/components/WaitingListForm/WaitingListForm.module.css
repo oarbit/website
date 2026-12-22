@@ -1,14 +1,14 @@
 .root {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-6);
   max-width: 420px;
 }
 
 .label {
   display: block;
   font: var(--text-label);
-  margin-bottom: 6px;
+  margin-bottom: var(--space-2);
 }
 
 .field {
@@ -18,8 +18,36 @@
   color: var(--ink);
   font: var(--text-body);
   min-height: var(--space-12);
-  padding: 0 14px;
+  padding: 0 var(--space-4);
   width: 100%;
+}
+
+.field::placeholder {
+  color: var(--ink-muted);
+}
+
+.field:hover {
+  border-color: var(--ink);
+}
+
+/* The chevron sits in the field's own padding, so the text clears it too. */
+.control {
+  position: relative;
+}
+
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: var(--space-12);
+}
+
+.chevron {
+  color: var(--ink-muted);
+  pointer-events: none;
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .invalid {
@@ -32,8 +60,8 @@
   color: var(--error);
   display: flex;
   font: var(--text-caption);
-  gap: 6px;
-  margin: 6px 0 0;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
 }
 
 .errorIcon {
@@ -49,5 +77,5 @@
   background: var(--surface-raised);
   border-radius: var(--radius-sm);
   margin: 0;
-  padding: 14px var(--space-4);
+  padding: var(--space-4);
 }

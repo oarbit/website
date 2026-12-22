@@ -1,5 +1,5 @@
 import { type FC, type FormEvent, useId, useState } from 'react';
-import { LuCircleAlert } from 'react-icons/lu';
+import { LuChevronDown, LuCircleAlert } from 'react-icons/lu';
 
 // components
 import Button from '@/platform/components/Button';
@@ -78,11 +78,20 @@ const WaitingListForm: FC = () => {
           Boat type
         </label>
 
-        <select className={styles.field} id={`${fieldId}-boat`} name="boat">
-          {BOAT_TYPES.map((type) => (
-            <option key={type}>{type}</option>
-          ))}
-        </select>
+        {/*
+         * The browser's own arrow sits hard against the edge and ignores the
+         * field's padding, so the select is stripped back and given one that
+         * follows the rest of the icons.
+         */}
+        <div className={styles.control}>
+          <select className={`${styles.field} ${styles.select}`} id={`${fieldId}-boat`} name="boat">
+            {BOAT_TYPES.map((type) => (
+              <option key={type}>{type}</option>
+            ))}
+          </select>
+
+          <LuChevronDown aria-hidden="true" className={styles.chevron} focusable="false" size={18} />
+        </div>
       </div>
 
       <div className={styles.submit}>
