@@ -1,0 +1,59 @@
+.root {
+  align-items: center;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  display: inline-flex;
+  font: var(--text-label);
+  justify-content: center;
+  min-height: var(--space-12);
+  padding: 0 var(--space-6);
+  text-align: center;
+  text-decoration: none;
+  transition: filter 150ms ease;
+}
+
+.root:hover {
+  filter: brightness(1.08);
+}
+
+.small {
+  min-height: 40px;
+  padding: 0 18px;
+}
+
+.disabled {
+  cursor: not-allowed;
+  filter: none;
+  opacity: 0.6;
+}
+
+/* Ocean fill, one per view. Orange is never a button colour. */
+.primary {
+  background: var(--ocean);
+  color: #ffffff;
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* The pair used inside a navy band, in either theme. */
+.onNavy {
+  background: #ffffff;
+  color: var(--navy);
+}
+
+.ghost {
+  background: transparent;
+  border-color: #f4f8fb;
+  color: #f4f8fb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+}

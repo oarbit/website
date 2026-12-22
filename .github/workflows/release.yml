@@ -1,0 +1,69 @@
+name: 'Release'
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  ##
+  # release
+  ##
+
+  release:
+    name: 'Release'
+    permissions:
+      contents: write # to be able to publish a github release
+      issues: write # to be able to comment on released issues
+      pull-requests: write # to be able to comment on released pull requests
+    runs-on: ubuntu-latest
+    environment: production
+    outputs:
+      published: ${{ steps.release.outputs.published }}
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - name: '🛎 Checkout'
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: '🔧 Setup Node'
+        uses: ./.github/actions/use-pnpm-dependencies
+        with:
+          node-version: '>=26.13 <27'
+      - name: '🔖 Release'
+        id: release
+        env:
+          # appears on the release commits
+          GIT_AUTHOR_NAME: kieranroneill
+          GIT_AUTHOR_EMAIL: hello@kieranroneill.com
+          GIT_COMMITTER_NAME: kieranroneill
+          GIT_COMMITTER_EMAIL: hello@kieranroneill.com
+          # used to push the release commit and create the tags
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # semantic-release has no "did it release?" output, and the version in package.json is
+        # one of the assets it commits, so comparing it either side of the run is the signal
+        run: |
+          previous_version="$(node --print "require('./package.json').version")"
+          pnpm semantic-release
+          current_version="$(node --print "require('./package.json').version")"
+
+          if [ "$previous_version" != "$current_version" ]; then
+            echo 'published=true' >>"$GITHUB_OUTPUT"
+            echo "tag=v$current_version" >>"$GITHUB_OUTPUT"
+          fi
+
+  ##
+  # deploy
+  ##
+
+  deploy:
+    name: 'Deploy'
+    needs: [release]
+    if: needs.release.outputs.published == 'true'
+    permissions:
+      contents: read # to be able to checkout the repository
+      pages: write # to deploy to pages
+      id-token: write # to verify the deployment originates from an appropriate source
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.release.outputs.tag }}

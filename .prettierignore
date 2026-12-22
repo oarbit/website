@@ -1,0 +1,7 @@
+dist
+pnpm-lock.yaml
+assets
+public
+CHANGELOG.md
+# the standards quote markdown verbatim; formatting them rewrites the examples
+docs/standards

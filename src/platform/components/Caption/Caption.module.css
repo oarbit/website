@@ -1,0 +1,9 @@
+.root {
+  color: var(--ink-muted);
+  font: var(--text-caption);
+  margin: 0;
+}
+
+.onNavy {
+  color: #a9becf;
+}

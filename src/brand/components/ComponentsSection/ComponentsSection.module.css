@@ -1,0 +1,60 @@
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding: var(--space-6);
+}
+
+.raised {
+  background: var(--surface-raised);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.buttons {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel {
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--space-6);
+}
+
+.light {
+  border: 1px solid var(--line);
+}
+
+.dark {
+  background: var(--navy);
+}
+
+.row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+@media (max-width: 959px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .buttons {
+    grid-template-columns: 1fr;
+  }
+}

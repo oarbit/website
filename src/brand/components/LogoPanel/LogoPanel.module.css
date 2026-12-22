@@ -1,0 +1,69 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.tile {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: center;
+  min-height: 150px;
+  /* Files are cropped to the artwork, so the clear space is added here. */
+  padding: var(--space-8);
+}
+
+.light {
+  background: #ffffff;
+}
+
+.dark {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.art {
+  height: 64px;
+  max-width: 100%;
+  width: auto;
+}
+
+.stacked {
+  height: 110px;
+}
+
+/*
+ * Clear space is one orange node on every side, which is a fifth of the mark's
+ * height. The inset box shows the artwork's own edge inside that margin.
+ */
+.clearSpace {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  padding: 24px;
+}
+
+.clearSpaceInner {
+  border: 1px dashed var(--ocean);
+  display: flex;
+  padding: 24px;
+}
+
+.sizes {
+  align-items: flex-end;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: flex;
+  gap: var(--space-8);
+  padding: var(--space-8);
+}

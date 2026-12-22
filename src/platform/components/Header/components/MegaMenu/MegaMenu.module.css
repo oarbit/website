@@ -1,0 +1,144 @@
+.root {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 100%;
+}
+
+.inner {
+  align-items: stretch;
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 0 auto;
+  max-width: var(--content-max);
+  padding: var(--space-8) var(--space-6) var(--space-6);
+}
+
+.items {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  align-items: flex-start;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  text-decoration: none;
+}
+
+/* The row the detail panel is describing. */
+.current {
+  background: var(--surface-raised);
+  border-color: var(--line);
+}
+
+.itemLogo {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  display: flex;
+  flex: none;
+  height: 40px;
+  justify-content: center;
+  width: 40px;
+}
+
+.itemWords {
+  display: grid;
+  gap: 2px;
+}
+
+.itemLabel {
+  font: var(--text-web-h3);
+}
+
+.itemDescription {
+  color: var(--ink-muted);
+  font: var(--text-caption);
+}
+
+.detail {
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+
+.detailTitle {
+  font: var(--text-heading);
+  margin: 0 0 var(--space-2);
+}
+
+.detailSummary {
+  color: var(--ink-muted);
+  margin: 0 0 var(--space-4);
+}
+
+.highlights {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+}
+
+/* The tick is decorative; the words carry the meaning. */
+.highlight {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.tick {
+  color: var(--accent-text);
+  flex: none;
+  margin-top: 4px;
+}
+
+.detailLink,
+.overview {
+  align-items: center;
+  display: inline-flex;
+  font: var(--text-label);
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.detailLink:hover,
+.overview:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+}
+
+.overview {
+  margin: 0 auto;
+  max-width: var(--content-max);
+  padding: var(--space-4) var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .inner,
+  .overview {
+    padding-inline: var(--space-12);
+  }
+}
+
+@media (max-width: 959px) {
+  .root {
+    display: none;
+  }
+}

@@ -1,0 +1,54 @@
+.points {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.naming {
+  align-items: center;
+  display: grid;
+  gap: var(--space-12);
+  grid-template-columns: minmax(0, var(--text-max)) auto;
+}
+
+.prose {
+  color: var(--ink-muted);
+}
+
+.prose > p {
+  margin: 0 0 var(--space-4);
+}
+
+.prose > p:last-child {
+  margin-bottom: 0;
+}
+
+/*
+ * Oarbit leads at the larger size and Roro follows beneath it, with at least
+ * two orange nodes of space between them. They are never one lockup.
+ */
+.marks {
+  background: var(--surface-raised);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-8);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+@media (max-width: 959px) {
+  .naming,
+  .points {
+    grid-template-columns: 1fr;
+  }
+
+  .marks {
+    align-items: flex-start;
+  }
+}

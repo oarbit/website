@@ -1,0 +1,81 @@
+/* Navy in both themes, which is what the reversed logo is drawn for. */
+.root {
+  background: var(--navy);
+  color: #f4f8fb;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0 auto;
+  max-width: var(--content-max);
+  padding: var(--space-24) var(--space-6) var(--space-8);
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+}
+
+.about {
+  align-items: flex-start;
+  display: flex;
+}
+
+.brand {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.heading {
+  color: #a9becf;
+  font: var(--text-label);
+  margin: 0 0 12px;
+}
+
+.link {
+  color: #f4f8fb;
+  display: block;
+  padding: var(--space-1) 0;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.bottom {
+  align-items: center;
+  border-top: 1px solid #2c4a66;
+  color: #a9becf;
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--text-caption);
+  gap: var(--space-4);
+  justify-content: space-between;
+  padding-top: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--space-12);
+  }
+}
+
+@media (max-width: 959px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 639px) {
+  .inner {
+    padding-top: var(--space-12);
+  }
+}

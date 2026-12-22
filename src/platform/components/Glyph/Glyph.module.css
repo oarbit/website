@@ -1,0 +1,5 @@
+/* The set draws with currentColor, so the colour is set rather than the stroke. */
+.root {
+  color: var(--link);
+  flex: none;
+}

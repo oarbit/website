@@ -1,0 +1,81 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 420px;
+}
+
+.label {
+  display: block;
+  font: var(--text-label);
+  margin-bottom: var(--space-2);
+}
+
+.field {
+  background: var(--surface);
+  border: 1.5px solid var(--ink-muted);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font: var(--text-body);
+  min-height: var(--space-12);
+  padding: 0 var(--space-4);
+  width: 100%;
+}
+
+.field::placeholder {
+  color: var(--ink-muted);
+}
+
+.field:hover {
+  border-color: var(--ink);
+}
+
+/* The chevron sits in the field's own padding, so the text clears it too. */
+.control {
+  position: relative;
+}
+
+.select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: var(--space-12);
+}
+
+.chevron {
+  color: var(--ink-muted);
+  pointer-events: none;
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.invalid {
+  border-color: var(--error);
+  border-width: 2px;
+}
+
+.message {
+  align-items: center;
+  color: var(--error);
+  display: flex;
+  font: var(--text-caption);
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+}
+
+.errorIcon {
+  flex: none;
+}
+
+.submit {
+  align-self: flex-start;
+}
+
+/* Empty until there is something to say, so the form does not jump when there is. */
+.confirmation:not(:empty) {
+  background: var(--surface-raised);
+  border-radius: var(--radius-sm);
+  margin: 0;
+  padding: var(--space-4);
+}

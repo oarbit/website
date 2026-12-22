@@ -1,0 +1,35 @@
+.root {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  /* Sits directly under the masthead, which is 67px tall at its shortest. */
+  position: sticky;
+  top: 66px;
+  z-index: 9;
+}
+
+.inner {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0 auto;
+  max-width: var(--content-max);
+  padding: var(--space-2) var(--space-6);
+}
+
+.link {
+  color: var(--ink-muted);
+  font: var(--text-label);
+  padding: var(--space-2) 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: var(--link);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--space-12);
+  }
+}

@@ -1,0 +1,64 @@
+name: 'Deploy'
+
+on:
+  # called from another workflow: release
+  workflow_call:
+    inputs:
+      ref:
+        description: 'The tag, branch or SHA to deploy. Defaults to the commit that started the run.'
+        required: false
+        type: string
+  # so a deploy can be re-run without cutting a release
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'The tag, branch or SHA to deploy. Defaults to the commit that started the run.'
+        required: false
+        type: string
+
+concurrency:
+  cancel-in-progress: false
+  group: pages
+
+jobs:
+  build:
+    name: 'Build'
+    permissions:
+      contents: read # to be able to checkout the repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: '🛎 Checkout'
+        uses: actions/checkout@v7
+        with:
+          # a reusable workflow sees the caller's commit, which could predate a release commit, so
+          # the release passes its tag to deploy exactly what it released
+          ref: ${{ inputs.ref }}
+      - name: '🔧 Setup'
+        uses: ./.github/actions/use-pnpm-dependencies
+      - name: '🏗️ Build'
+        run: pnpm build
+        env:
+          # sets the asset paths and the router basename, so it must never be empty
+          VITE_BASE_URL: ${{ vars.VITE_BASE_URL || '/' }}
+          VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
+          VITE_LOG_LEVEL: ${{ vars.VITE_LOG_LEVEL || 'error' }}
+          VITE_TITLE: ${{ vars.VITE_TITLE }}
+      - name: '📤 Upload artifact'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    name: 'Deploy'
+    needs: [build]
+    permissions:
+      pages: write # to deploy to pages
+      id-token: write # to verify the deployment originates from an appropriate source
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: '🚀 Deploy'
+        id: deployment
+        uses: actions/deploy-pages@v4

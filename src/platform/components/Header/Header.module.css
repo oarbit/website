@@ -1,0 +1,162 @@
+.root {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* Three sections: the mark, the menu pushed right, then the colour scheme. */
+.bar {
+  align-items: center;
+  display: flex;
+  gap: var(--space-6);
+  margin: 0 auto;
+  max-width: var(--content-max);
+  /* The files are cropped to the artwork, so the mark's clear space is here. */
+  padding: var(--space-4) var(--space-6);
+}
+
+.brand {
+  display: inline-flex;
+  flex: none;
+  margin-right: auto;
+  text-decoration: none;
+}
+
+.nav {
+  align-items: center;
+  display: flex;
+  gap: var(--space-6);
+}
+
+.link {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  display: inline-flex;
+  font: var(--text-label);
+  gap: var(--space-1);
+  padding: var(--space-2) 0;
+  text-decoration: none;
+}
+
+.trigger {
+  cursor: pointer;
+}
+
+/* Static, so the pane inside it is still positioned against the masthead. */
+.section {
+  display: contents;
+}
+
+.link:hover {
+  color: var(--link);
+}
+
+.current,
+.open {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.chevron {
+  transition: transform 150ms ease;
+}
+
+.open .chevron {
+  transform: rotate(180deg);
+}
+
+.scheme {
+  flex: none;
+}
+
+.burger {
+  align-items: center;
+  background: none;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  cursor: pointer;
+  display: none;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.burger:hover {
+  border-color: var(--ink-muted);
+}
+
+.drawer {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .bar {
+    padding-inline: var(--space-12);
+  }
+}
+
+@media (max-width: 959px) {
+  .nav,
+  .scheme {
+    display: none;
+  }
+
+  .burger {
+    display: inline-flex;
+  }
+
+  .drawerOpen {
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: var(--space-6);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-6) var(--space-6);
+  }
+
+  .drawerGroup {
+    display: grid;
+  }
+
+  .drawerHeading {
+    align-items: center;
+    color: var(--ink);
+    display: flex;
+    font: var(--text-heading);
+    min-height: var(--space-12);
+    text-decoration: none;
+  }
+
+  .drawerLink {
+    align-items: center;
+    border-left: 2px solid var(--line);
+    color: var(--ink);
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-2) 0 var(--space-2) var(--space-4);
+    text-decoration: none;
+  }
+
+  .drawerWords {
+    display: grid;
+    font: var(--text-label);
+    gap: 2px;
+  }
+
+  .drawerDescription {
+    color: var(--ink-muted);
+    font: var(--text-caption);
+  }
+
+  /* The colour scheme sits at the foot of the drawer, after the pages. */
+  .drawerScheme {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-4);
+  }
+}

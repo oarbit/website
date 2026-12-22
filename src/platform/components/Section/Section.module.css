@@ -1,0 +1,75 @@
+.root {
+  padding: var(--space-24) 0;
+}
+
+.raised {
+  background: var(--surface-raised);
+}
+
+/* A navy band keeps its own colours in both themes, as the logo rules assume. */
+.navy {
+  background: var(--navy);
+  color: #f4f8fb;
+}
+
+.inner {
+  margin: 0 auto;
+  max-width: var(--content-max);
+  padding: 0 var(--space-6);
+  /* Clear the sticky masthead when a link jumps to this section. */
+  scroll-margin-top: 96px;
+}
+
+.divider .inner {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--space-24);
+}
+
+.title {
+  font: var(--text-web-h2);
+  letter-spacing: var(--tracking-web-h2);
+  margin: 0 0 var(--space-4);
+  max-width: var(--text-max);
+}
+
+.titleSmall {
+  font: var(--text-title);
+  letter-spacing: var(--tracking-title);
+  margin: 0 0 var(--space-2);
+}
+
+.lead {
+  color: var(--ink-muted);
+  font: var(--text-web-lead);
+  margin: 0;
+  max-width: var(--text-max);
+}
+
+.navy .lead {
+  color: #a9becf;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.body:not(:empty) {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-inline: var(--space-12);
+  }
+}
+
+@media (max-width: 639px) {
+  .root {
+    padding: var(--space-12) 0;
+  }
+
+  .divider .inner {
+    padding-bottom: var(--space-12);
+  }
+}

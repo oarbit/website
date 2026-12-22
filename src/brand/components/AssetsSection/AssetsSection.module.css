@@ -1,0 +1,54 @@
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stage {
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: flex;
+  justify-content: center;
+  min-height: 160px;
+  /* The files carry no margin, so the clear space is added here. */
+  padding: var(--space-8);
+}
+
+/*
+ * The ground is the point of each group, so it does not follow the page theme:
+ * a light-background file is always shown on white and a dark one on navy.
+ */
+.light {
+  background: #ffffff;
+}
+
+.dark {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.image {
+  max-height: 96px;
+  max-width: 100%;
+  width: auto;
+}
+
+.name {
+  font: var(--text-caption);
+  margin: var(--space-2) 0 0;
+  word-break: break-word;
+}
+
+.link {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--link);
+  text-decoration: underline;
+}

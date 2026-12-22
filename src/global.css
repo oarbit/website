@@ -1,0 +1,73 @@
+/*
+ * The reset and element defaults, nothing else. Everything with a value in it
+ * belongs in src/constants, which is rendered into the page as custom
+ * properties. See src/utilities/createTokensCss.ts.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+ * The tokens reach the page in a style element, which cannot be there before
+ * the first paint. These two values mirror the surface and ink tokens so the
+ * page is never painted in the wrong theme; every other value waits.
+ */
+html {
+  background: #ffffff;
+  color: #0f2236;
+}
+
+html[data-theme='dark'] {
+  background: #0f2236;
+  color: #f4f8fb;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--text-body);
+  margin: 0;
+  /* The footer is pinned to the bottom on a short page. */
+  min-height: 100vh;
+}
+
+a {
+  color: var(--link);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+/* Every interactive element shows the amber focus ring when focused by keyboard. */
+:focus-visible {
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
