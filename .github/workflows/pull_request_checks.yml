@@ -52,3 +52,38 @@ jobs:
         uses: ./.github/actions/use-pnpm-dependencies
       - name: '🔍 Check types'
         run: pnpm typecheck
+
+  ##
+  # test
+  ##
+
+  test:
+    name: 'Test'
+    runs-on: ubuntu-latest
+    steps:
+      - name: '🛎 Checkout'
+        uses: actions/checkout@v4
+      - name: '🔧 Setup Node'
+        uses: ./.github/actions/use-pnpm-dependencies
+      - name: '🧪 Test'
+        run: pnpm test
+
+  ##
+  # build
+  ##
+
+  build:
+    name: 'Build'
+    runs-on: ubuntu-latest
+    steps:
+      - name: '🛎 Checkout'
+        uses: actions/checkout@v4
+      - name: '🔧 Setup Node'
+        uses: ./.github/actions/use-pnpm-dependencies
+      - name: '🏗️ Build'
+        # the same variables the deploy sets, so a pull request builds what a release would
+        run: pnpm build
+        env:
+          VITE_BASE_URL: ${{ vars.VITE_BASE_URL || '/' }}
+          VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
+          VITE_TITLE: ${{ vars.VITE_TITLE }}
