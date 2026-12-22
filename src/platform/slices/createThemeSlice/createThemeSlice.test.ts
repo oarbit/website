@@ -1,14 +1,11 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 // enums
 import { ColorSchemeEnum } from '@/platform/enums';
-import { LogLevelEnum } from '@/platform/utilities/createLogger';
 
 // types
 import type { Store } from '@/platform/types';
 
 // utilities
-import createLogger from '@/platform/utilities/createLogger';
+import { createTestLogger } from '@test/utilities';
 import createStore from '@/platform/utilities/createStore';
 
 const STORAGE_KEY = 'oarbit-color-scheme';
@@ -20,14 +17,10 @@ const setSystemPrefersDark = (matches: boolean): void => {
   );
 };
 
-const createTestStore = (): Store => createStore({ logger: createLogger(LogLevelEnum.Silent) });
+const createTestStore = (): Store => createStore({ logger: createTestLogger() });
 
 describe('createThemeSlice()', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    delete document.documentElement.dataset.theme;
-    setSystemPrefersDark(false);
-  });
+  beforeEach(() => setSystemPrefersDark(false));
 
   afterEach(() => vi.restoreAllMocks());
 

@@ -19,15 +19,16 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@test/*": ["test/*"]
     },
     "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2023",
-    "types": ["vite/client"],
+    "types": ["vite/client", "vitest/globals"],
     "useDefineForClassFields": true,
     "verbatimModuleSyntax": false
   },
-  "include": ["src"]
+  "include": ["src", "test"]
 }

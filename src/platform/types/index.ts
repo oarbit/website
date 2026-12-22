@@ -1,6 +1,7 @@
 export type { default as Asset } from './Asset';
 export type { default as AssetGroup } from './AssetGroup';
 export type { default as ColorToken } from './ColorToken';
+export type { default as Logger } from './Logger';
 export type { default as MenuItem } from './MenuItem';
 export type { default as MenuSection } from './MenuSection';
 export type { default as NavColumn } from './NavColumn';

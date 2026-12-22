@@ -1,5 +1,5 @@
 // types
-import type { Logger } from '@/platform/utilities/createLogger';
+import type { Logger } from '@/platform/types';
 
 interface Props {
   logger: Logger;

@@ -5,7 +5,7 @@ import { createRoot } from 'react-dom/client';
 import App from '@/platform/containers/App';
 
 // enums
-import { LogLevelEnum } from '@/platform/utilities/createLogger';
+import { LogLevelEnum } from '@/platform/enums';
 
 // styles
 import '@/global.css';

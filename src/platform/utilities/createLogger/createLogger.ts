@@ -1,8 +1,8 @@
 // enums
-import { LogLevelEnum } from './enums';
+import { LogLevelEnum } from '@/platform/enums';
 
 // types
-import type { Logger } from './types';
+import type { Logger } from '@/platform/types';
 
 /**
  * Creates a logger that only emits messages at, or above, the supplied level.

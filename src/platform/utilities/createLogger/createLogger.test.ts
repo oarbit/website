@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // enums
-import { LogLevelEnum } from './enums';
+import { LogLevelEnum } from '@/platform/enums';
 
 // utilities
 import createLogger from './createLogger';

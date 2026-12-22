@@ -1,9 +1,9 @@
-/// <reference types="vitest/config" />
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 
+// relative and extensioned: the config is loaded as ESM, where "src/…" is a package name
 import { ROUTE_PATHS } from './src/platform/constants/RoutePaths.ts';
 
 /**
@@ -35,12 +35,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: VITE_BASE_URL || '/',
     build: {
-      /*
-       * The logo files are served as files, not inlined into the bundle: the
-       * brand page offers every one of them as a download, and a reader who
-       * takes one should get the SVG rather than a data URI.
-       */
-      assetsInlineLimit: 0,
+      assetsInlineLimit: 0, // the logo files are served as files - not inlined into the bundle
       emptyOutDir: true,
       outDir,
       sourcemap: true,
@@ -56,10 +51,6 @@ export default defineConfig(({ mode }) => {
       host: true,
       port: 8080,
       strictPort: false,
-    },
-    test: {
-      environment: 'jsdom',
-      globals: false,
     },
   };
 });

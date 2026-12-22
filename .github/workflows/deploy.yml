@@ -41,6 +41,7 @@ jobs:
           # sets the asset paths and the router basename, so it must never be empty
           VITE_BASE_URL: ${{ vars.VITE_BASE_URL || '/' }}
           VITE_DESCRIPTION: ${{ vars.VITE_DESCRIPTION }}
+          VITE_LOG_LEVEL: ${{ vars.VITE_LOG_LEVEL || 'error' }}
           VITE_TITLE: ${{ vars.VITE_TITLE }}
       - name: '📤 Upload artifact'
         uses: actions/upload-pages-artifact@v3
